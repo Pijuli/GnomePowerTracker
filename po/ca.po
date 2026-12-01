@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-05 09:51+0200\n"
+"POT-Creation-Date: 2026-12-01 08:18+0100\n"
 "PO-Revision-Date: 2024-09-24 16:30+0200\n"
 "Last-Translator: Marc Salat\n"
 "Language-Team: \n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: extension.js:63 prefs.js:20
+#: extension.js:66 prefs.js:20
 msgid "Preferences"
 msgstr "Preferències"
 
@@ -39,7 +39,8 @@ msgstr "Mostra 0.0W en comptes d'amagar-lo"
 
 #: prefs.js:55
 msgid "Enable debug logs in Gnome Shell log output"
-msgstr "Habilita els registres de depuració a la sortida de registres de Gnome Shell"
+msgstr ""
+"Habilita els registres de depuració a la sortida de registres de Gnome Shell"
 
 #: prefs.js:56
 msgid ""
@@ -47,6 +48,15 @@ msgid ""
 "Shell log stream. On Ubuntu these logs can be looked at using the command "
 "'journalctl --user-unit org.gnome.Shell@wayland.service -f'."
 msgstr ""
-"Habilita els registres de depuració de PowerTracker. Els registres s'escriuen "
-"al flux de registres habitual de Gnome Shell. A Ubuntu es poden consultar amb "
-"l'ordre 'journalctl --user-unit org.gnome.Shell@wayland.service -f'."
+"Habilita els registres de depuració de PowerTracker. Els registres "
+"s'escriuen al flux de registres habitual de Gnome Shell. A Ubuntu es poden "
+"consultar amb l'ordre 'journalctl --user-unit "
+"org.gnome.Shell@wayland.service -f'."
+
+#: prefs.js:64
+msgid "Show power only when charging"
+msgstr "Mostra la potència només mentre es carrega"
+
+#: prefs.js:65
+msgid "Only show power consumption in the panel when the battery is charging."
+msgstr "Mostra el consum a la barra superior només quan la bateria s'està carregant."

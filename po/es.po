@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-07-05 09:51+0200\n"
+"POT-Creation-Date: 2026-12-01 08:18+0100\n"
 "PO-Revision-Date: 2024-09-24 16:42+0200\n"
 "Last-Translator: Marc Salat\n"
 "Language-Team: \n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: extension.js:63 prefs.js:20
+#: extension.js:66 prefs.js:20
 msgid "Preferences"
 msgstr "Preferencias"
 
@@ -39,7 +39,8 @@ msgstr "Muestra 0.0W en vez de esconderlo"
 
 #: prefs.js:55
 msgid "Enable debug logs in Gnome Shell log output"
-msgstr "Habilita los registros de depuración en la salida de registros de Gnome Shell"
+msgstr ""
+"Habilita los registros de depuración en la salida de registros de Gnome Shell"
 
 #: prefs.js:56
 msgid ""
@@ -48,8 +49,17 @@ msgid ""
 "'journalctl --user-unit org.gnome.Shell@wayland.service -f'."
 msgstr ""
 "Habilita los registros de depuración de PowerTracker. Los registros se "
-"escriben en el flujo de registros habitual de Gnome Shell. En Ubuntu se pueden "
-"consultar con el comando 'journalctl --user-unit org.gnome.Shell@wayland.service -f'."
+"escriben en el flujo de registros habitual de Gnome Shell. En Ubuntu se "
+"pueden consultar con el comando 'journalctl --user-unit "
+"org.gnome.Shell@wayland.service -f'."
+
+#: prefs.js:64
+msgid "Show power only when charging"
+msgstr "Mostrar la potencia solo mientras se carga"
+
+#: prefs.js:65
+msgid "Only show power consumption in the panel when the battery is charging."
+msgstr "Muestra el consumo en la barra superior solo cuando la batería se está cargando."
 
 #~ msgid "PowerTracker"
 #~ msgstr "PowerTracker"

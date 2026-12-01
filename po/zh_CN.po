@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GnomePowerTracker\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-10-28 17:58+0800\n"
+"POT-Creation-Date: 2026-12-01 08:18+0100\n"
 "PO-Revision-Date: 2026-03-11 10:15+0800\n"
 "Last-Translator: Gavin Luo <lunt.luo@gmail.com>\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: extension.js:65 prefs.js:20
+#: extension.js:66 prefs.js:20
 msgid "Preferences"
 msgstr "设置"
 
@@ -49,3 +49,11 @@ msgstr ""
 "为 PowerTracker 启用调试日志。日志将输出到正常的 GNOME Shell 日志流中。在 "
 "Ubuntu 上，可以使用命令 'journalctl --user-unit "
 "org.gnome.Shell@wayland.service -f' 查看这些日志。"
+
+#: prefs.js:64
+msgid "Show power only when charging"
+msgstr "仅在充电时显示功率"
+
+#: prefs.js:65
+msgid "Only show power consumption in the panel when the battery is charging."
+msgstr "仅在电池充电时于面板中显示功率。"

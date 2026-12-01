@@ -1,4 +1,5 @@
 ## v0.6 2026-12-01
+- Add "Show power only when charging" setting (#31, thanks @ceviert).
 - Add GNOME 50 and GNOME 51 support.
 - Hide the panel indicator when there is nothing to show (zero power draw with "Show 0.0W power" disabled).
 - Add Simplified Chinese (zh_CN) translation.

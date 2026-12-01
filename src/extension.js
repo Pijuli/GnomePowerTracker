@@ -246,7 +246,7 @@ export default class PowerTrackerExtension extends Extension {
       // If we have batteries but none of them is charging, hide the label
       // instead of showing "No battery!".
       displayText = batPowerStat.length === 0 ? NO_BATTERY_LABEL : "";
-    } else if (visibleBatteries.length === 1) {
+    } else if (batPowerStat.length === 1) {
       // We only have one battery, we don't need a label before the wattage.
       if (visibleBatteries[0].power > ZERO_CUTOFF_VALUE || this.show_zero_power) {
         displayText = `${visibleBatteries[0].sign}${visibleBatteries[0].power}W`;
