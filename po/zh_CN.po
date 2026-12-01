@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GnomePowerTracker\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 08:18+0100\n"
+"POT-Creation-Date: 2026-12-01 08:20+0100\n"
 "PO-Revision-Date: 2026-03-11 10:15+0800\n"
 "Last-Translator: Gavin Luo <lunt.luo@gmail.com>\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -28,19 +28,23 @@ msgstr "常规"
 msgid "Refresh Rate"
 msgstr "刷新频率"
 
-#: prefs.js:46
+#: prefs.js:26
+msgid "Seconds between updates"
+msgstr "更新间隔（秒）"
+
+#: prefs.js:47
 msgid "Show 0.0W power"
 msgstr "显示 0.0W 功率"
 
-#: prefs.js:47
+#: prefs.js:48
 msgid "Show a 0.0W power value instead of hiding it."
 msgstr "显示 0.0W 功率值而非将其隐藏。"
 
-#: prefs.js:55
+#: prefs.js:56
 msgid "Enable debug logs in Gnome Shell log output"
 msgstr "在 GNOME Shell 日志输出中启用调试日志"
 
-#: prefs.js:56
+#: prefs.js:57
 msgid ""
 "Enables debug logs for PowerTracker. The logs are output in the normal Gnome "
 "Shell log stream. On Ubuntu these logs can be looked at using the command "
@@ -50,10 +54,10 @@ msgstr ""
 "Ubuntu 上，可以使用命令 'journalctl --user-unit "
 "org.gnome.Shell@wayland.service -f' 查看这些日志。"
 
-#: prefs.js:64
+#: prefs.js:65
 msgid "Show power only when charging"
 msgstr "仅在充电时显示功率"
 
-#: prefs.js:65
+#: prefs.js:66
 msgid "Only show power consumption in the panel when the battery is charging."
 msgstr "仅在电池充电时于面板中显示功率。"

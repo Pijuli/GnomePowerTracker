@@ -4,7 +4,7 @@
     <key type="i" name="refreshrate" >
       <default>3</default>
       <summary>Refresh rate</summary>
-      <description>Refresh rate</description>
+      <description>Refresh rate in seconds</description>
     </key>
     <key type="b" name="showzeropower" >
       <default>true</default>

@@ -23,6 +23,7 @@ export default class PowerTrackerPreferences extends ExtensionPreferences {
 
     const refreshRate = new Adw.SpinRow({
       title: _("Refresh Rate"),
+      subtitle: _("Seconds between updates"),
       adjustment: new Gtk.Adjustment({
         lower: 1,
         upper: 60,
