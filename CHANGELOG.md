@@ -1,3 +1,10 @@
+## v0.6 2026-12-01
+- Add GNOME 50 and GNOME 51 support.
+- Hide the panel indicator when there is nothing to show (zero power draw with "Show 0.0W power" disabled).
+- Add Simplified Chinese (zh_CN) translation.
+- Fix German translation.
+- Complete Catalan and Spanish translations.
+
 ## v0.5 2025-10-28
 - Fixed Catalan and Spanish translation.
 - Use load_contents_async for the power files
