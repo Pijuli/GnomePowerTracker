@@ -47,12 +47,14 @@ const NO_BATTERY_LABEL = "No battery!";
 
 export default class PowerTrackerExtension extends Extension {
   show_zero_power;
-  enable_debug_logs = true;
+  enable_debug_logs = false;
   only_when_charging = false;
   refreshrate;
   time_out_id = null;
 
   enable() {
+    this._settings = this.getSettings();
+    this.set_enable_debug_logs(this._settings.get_boolean("enabledebuglogs"));
     this.debug_log("<<<<<<<<<<<<<<<<<<<<<<<<<< PowerTrackerExtension.enable() called >>>>>>>>>>>>>>>>>>>>>>>>>>>>")
     this._indicator = new PanelMenu.Button(0.0, this.metadata.name, false);
     this._indicator._label = new St.Label({
@@ -67,31 +69,31 @@ export default class PowerTrackerExtension extends Extension {
       this.openPreferences()
     );
 
-    this._settings = this.getSettings();
     this.set_refreshrate(this._settings.get_int("refreshrate"));
     this.set_show_zero_power(this._settings.get_boolean("showzeropower"));
-    this.set_enable_debug_logs(this._settings.get_boolean("enabledebuglogs"));
     this.set_only_when_charging(this._settings.get_boolean("onlywhencharging"));
 
-    this._settings.connect("changed::refreshrate", (settings, key) => {
-      this.set_refreshrate(this._settings.get_int(key));
-      this.debug_log(`>>>>>>>>>>> Refreshrate changed to ${String(this.refreshrate)}`);
-    });
+    this._settingsHandlerIds = [
+      this._settings.connect("changed::refreshrate", (settings, key) => {
+        this.set_refreshrate(this._settings.get_int(key));
+        this.debug_log(`>>>>>>>>>>> Refreshrate changed to ${String(this.refreshrate)}`);
+      }),
 
-    this._settings.connect('changed::showzeropower', (settings, key) => {
-      this.set_show_zero_power(this._settings.get_boolean(key));
-      this.debug_log(`>>>>>>>>>>> Show Zero Power now set to ${String(this.show_zero_power)}`)
-    });
+      this._settings.connect('changed::showzeropower', (settings, key) => {
+        this.set_show_zero_power(this._settings.get_boolean(key));
+        this.debug_log(`>>>>>>>>>>> Show Zero Power now set to ${String(this.show_zero_power)}`)
+      }),
 
-    this._settings.connect('changed::enabledebuglogs', (settings, key) => {
-      this.set_enable_debug_logs(this._settings.get_boolean(key));
-      this.debug_log(`>>>>>>>>>>> Enable debug_logs now set to ${String(this.enable_debug_logs)}`)
-    });
+      this._settings.connect('changed::enabledebuglogs', (settings, key) => {
+        this.set_enable_debug_logs(this._settings.get_boolean(key));
+        this.debug_log(`>>>>>>>>>>> Enable debug_logs now set to ${String(this.enable_debug_logs)}`)
+      }),
 
-    this._settings.connect('changed::onlywhencharging', (settings, key) => {
-      this.set_only_when_charging(this._settings.get_boolean(key));
-      this.debug_log(`>>>>>>>>>>> Only When Charging now set to ${String(this.only_when_charging)}`)
-    });
+      this._settings.connect('changed::onlywhencharging', (settings, key) => {
+        this.set_only_when_charging(this._settings.get_boolean(key));
+        this.debug_log(`>>>>>>>>>>> Only When Charging now set to ${String(this.only_when_charging)}`)
+      }),
+    ];
 
     this.refresh_label();
     this.debug_log(`PowerTrackerExtension initialized with refreshrate=${this.refreshrate} and show_zero_power=${this.show_zero_power}`);
@@ -104,6 +106,9 @@ export default class PowerTrackerExtension extends Extension {
       GLib.Source.remove(this.time_out_id);
       this.time_out_id = null;
     }
+    for (const id of this._settingsHandlerIds ?? [])
+      this._settings?.disconnect(id);
+    this._settingsHandlerIds = null;
     this._indicator?.destroy();
     this._indicator = null;
     this._settings = null;
@@ -294,7 +299,7 @@ export default class PowerTrackerExtension extends Extension {
 
   set_enable_debug_logs(enable_debug_logs) {
     this.enable_debug_logs = enable_debug_logs;
-    console.log(`New setting: enable_debug_logs=${this.enable_debug_logs}`)
+    this.debug_log(`New setting: enable_debug_logs=${this.enable_debug_logs}`)
   }
 
   set_refreshrate(refreshrate) {
